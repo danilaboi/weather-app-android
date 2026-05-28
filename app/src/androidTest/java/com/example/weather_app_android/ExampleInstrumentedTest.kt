@@ -1,24 +1,22 @@
 package com.example.weather_app_android
 
-import androidx.test.platform.app.InstrumentationRegistry
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-import org.junit.Assert.*
-
-/**
- * Instrumented test, which will execute on an Android device.
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
 @RunWith(AndroidJUnit4::class)
-class ExampleInstrumentedTest {
+class ComposeUITest {
+
+    // Запускаем сразу всю MainActivity, чтобы ViewModel и тема подтянулись сами
+    @get:Rule
+    val composeTestRule = createAndroidComposeRule<MainActivity>()
+
     @Test
-    fun useAppContext() {
-        // Context of the app under test.
-        val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.example.weather_app_android", appContext.packageName)
+    fun weatherScreen_showsSearchButton() {
+        // Проверяем, что интерфейс успешно загрузился и кнопка поиска существует
+        composeTestRule.onNodeWithText("Узнать погоду").assertExists()
     }
 }
